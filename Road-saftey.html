@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Road Safety Website</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f172a;color:#e2e8f0;scroll-behavior:smooth}
+header{background:linear-gradient(135deg,#ef4444,#dc2626);padding:30px;text-align:center}
+nav{position:sticky;top:0;background:#1e293b;padding:10px;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ef4444}
+section{padding:25px;margin:20px;background:#1e293b;border-radius:12px}
+h2{color:#f87171}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.card{background:#334155;padding:15px;border-radius:10px}
+button{padding:10px;border:none;background:#ef4444;color:white;border-radius:5px;cursor:pointer}
+button:hover{background:#dc2626}
+input{padding:10px;border-radius:5px;border:none;margin:5px}
+footer{text-align:center;padding:15px;background:#020617}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚦 Ultimate Road Safety Website</h1>
+<p>Learn • Follow • Save Lives</p>
+</header>
+
+<nav>
+<a href="#importance">Importance</a>
+<a href="#rules">Rules</a>
+<a href="#tips">Tips</a>
+<a href="#signs">Signs</a>
+<a href="#facts">Facts</a>
+<a href="#quiz">Quiz</a>
+<a href="#calculator">Speed</a>
+<a href="#pledge">Pledge</a>
+<a href="#login">Login</a>
+<a href="#emergency">Emergency</a>
+</nav>
+
+<section id="importance">
+<h2>Importance</h2>
+<div class="grid">
+<div class="card">🚗 Prevents accidents</div>
+<div class="card">🚶 Protects pedestrians</div>
+<div class="card">🚦 Controls traffic</div>
+<div class="card">❤️ Saves lives</div>
+</div>
+</section>
+
+<section id="rules">
+<h2>Traffic Rules</h2>
+<ul>
+<li>Always wear seatbelt/helmet</li>
+<li>Follow signals</li>
+<li>No phone while driving</li>
+<li>Don't drink & drive</li>
+<li>Follow speed limits</li>
+</ul>
+</section>
+
+<section id="tips">
+<h2>Tips</h2>
+<div class="grid">
+<div class="card">Drivers: Stay alert, maintain distance</div>
+<div class="card">Pedestrians: Use zebra crossing</div>
+<div class="card">Cyclists: Helmet + lights</div>
+</div>
+</section>
+
+<section id="signs">
+<h2>Traffic Signs</h2>
+<div class="grid">
+<div class="card">🛑 Stop</div>
+<div class="card">🚫 No Entry</div>
+<div class="card">⚠️ Warning</div>
+<div class="card">🚸 School Zone</div>
+</div>
+</section>
+
+<section id="facts">
+<h2>Did You Know?</h2>
+<ul>
+<li>Over 1.3 million people die in road accidents every year.</li>
+<li>Speeding is the top cause of accidents.</li>
+<li>Helmets reduce risk of death by 70%.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Quiz</h2>
+<p>What should you do at a red light?</p>
+<button onclick="ans('stop')">Stop</button>
+<button onclick="ans('go')">Go</button>
+<p id="score">Score: 0</p>
+</section>
+
+<section id="calculator">
+<h2>Speed Calculator</h2>
+<p>Distance (km): <input id="dist"></p>
+<p>Time (hours): <input id="time"></p>
+<button onclick="calcSpeed()">Calculate</button>
+<p id="speed"></p>
+</section>
+
+<section id="pledge">
+<h2>Road Safety Pledge</h2>
+<p>I promise to follow traffic rules and keep roads safe.</p>
+<button onclick="pledge()">Take Pledge</button>
+<p id="pledgeMsg"></p>
+</section>
+
+<section id="login">
+<h2>Login (Demo)</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="emergency">
+<h2>Emergency</h2>
+<ul>
+<li>Call 112</li>
+<li>Stay calm</li>
+<li>Help injured</li>
+</ul>
+<button onclick="alert('🚨 Call 112 immediately!')">Emergency Alert</button>
+<button onclick="speak()">🔊 Voice Alert</button>
+</section>
+
+<footer>
+<p>© 2026 Road Safety Project 🚗</p>
+</footer>
+
+<script>
+let score=0;
+function ans(a){
+ if(a==='stop'){score++;document.getElementById('score').innerText='Score: '+score+' ✅';}
+ else{document.getElementById('score').innerText='Wrong ❌ Score: '+score;}
+}
+
+function calcSpeed(){
+ let d=document.getElementById('dist').value;
+ let t=document.getElementById('time').value;
+ if(d && t){document.getElementById('speed').innerText='Speed: '+(d/t)+' km/h';}
+}
+
+function pledge(){
+ document.getElementById('pledgeMsg').innerText='✅ You are now a responsible citizen!';
+}
+
+function login(){
+ let u=document.getElementById('user').value;
+ let p=document.getElementById('pass').value;
+ if(u==='admin' && p==='1234'){
+  document.getElementById('loginMsg').innerText='Login Success ✅';
+ } else {
+  document.getElementById('loginMsg').innerText='Wrong Credentials ❌';
+ }
+}
+
+function speak(){
+ let msg = new SpeechSynthesisUtterance('Always follow traffic rules. Your safety matters.');
+ speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
